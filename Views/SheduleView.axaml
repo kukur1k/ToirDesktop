@@ -54,6 +54,8 @@
                 </DataGrid.Columns>
                 </DataGrid>
 
+                <Button Command="{Binding CreateSheduleItemCommand}" Margin="0 10" Content="Создать запись ТО"></Button>
+
              </StackPanel>
              
              </ScrollViewer>

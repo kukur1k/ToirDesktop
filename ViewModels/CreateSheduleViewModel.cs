@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace ToirDesktop.ViewModels;
 
@@ -11,7 +12,15 @@ public partial class CreateSheduleViewModel : ViewModelBase
     private readonly MainWindowViewModel _main;
 
     [ObservableProperty] public List<EqTableItem> _eqList;
+    
+    [ObservableProperty] public EqTableItem _selectedEq;
     [ObservableProperty] public List<TypeToItem> _typesTo;
+    [ObservableProperty] public TypeToItem _selectedTypeTo;
+
+     [ObservableProperty] public string _selectedDate;
+
+      [ObservableProperty] public string _errorText = string.Empty;
+       [ObservableProperty] public bool _hasError = false;
 
     public CreateSheduleViewModel(MainWindowViewModel main)
     {
@@ -43,6 +52,17 @@ public partial class CreateSheduleViewModel : ViewModelBase
         EqList = res;
         return "";
 
+    }
+
+    [RelayCommand]
+    public async Task<string> CreateSheduleItem()
+    {  
+        var req = new SheduleToRequest(DateOnly.Parse(SelectedDate), SelectedTypeTo.Id, 1, Convert.ToInt32(SelectedEq.Id));
+        var res = await ApiService.Instance.PostSheduleItemAsync(req);
+        Console.WriteLine(res);
+        ErrorText = "запись создана";
+        HasError = true;
+        return res;
     }
 
 }

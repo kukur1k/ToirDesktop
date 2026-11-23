@@ -2,9 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Flowery.Controls.Scheduler.Models;
+using ToirDesktop.Views;
 
 namespace ToirDesktop.ViewModels;
 
@@ -100,5 +104,29 @@ public partial class SheduleViewModel : ViewModelBase
         }
         TableShedule = data;
         return "";
+    }
+
+    [RelayCommand]
+    public async Task CreateSheduleItem()
+    {
+        var modal = new Window
+        {
+            Content = new CreateSheduleView
+            {
+                DataContext = new CreateSheduleViewModel(_main)
+            },
+            Title = "Создание записи ТО",
+            Height = 450,
+            Width = 350,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
+
+        };
+
+        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            await modal.ShowDialog(desktop.MainWindow);
+        }
+
+        await LoadDataAsync();
     }
 }

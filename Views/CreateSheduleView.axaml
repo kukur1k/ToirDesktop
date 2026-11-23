@@ -7,4 +7,15 @@
              x:DataType="vm:CreateSheduleViewModel"
              x:Class="ToirDesktop.Views.CreateSheduleView">
  
+             <ScrollViewer>
+                 <StackPanel Margin="15">
+                   <ComboBox Margin="0 10" ItemsSource="{Binding EqList}" SelectedItem="{Binding SelectedEq}"></ComboBox>
+                   <ComboBox Margin="0 10" ItemsSource="{Binding TypesTo}" SelectedItem="{Binding SelectedTypeTo}"></ComboBox>
+                    <TextBox Margin="0 10" Text="{Binding SelectedDate}" PlaceholderText="Плановая дата"></TextBox>
+                    <Button Margin="0 10" Content="Создать запись графика" Command="{Binding CreateSheduleItemCommand}"></Button>
+                    <TextBlock Text="{Binding ErrorText}" IsVisible="{Binding HasError}"></TextBlock>
+                  </StackPanel>
+             </ScrollViewer>
+     
+
 </UserControl>
