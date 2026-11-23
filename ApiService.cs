@@ -243,12 +243,12 @@ public class ApiService
     }
 
 
-      public async Task<string?> PostWoBySheduleItem(WorkOrderRequest req, int sheduleId)
+    public async Task<ApiResponse<WorkOrder?>> PostWoBySheduleItem(WorkOrderRequest req, int sheduleId)
     {
         try
         {
-            var res = await client.PostAsJsonAsync($"/{sheduleId:Int}/work-order", req);
-            var str = await res.Content.ReadAsStringAsync();
+            var res = await client.PostAsJsonAsync($"/Shedule-to/{sheduleId}/work-order", req, JsonOpts);
+            var str = await res.Content.ReadFromJsonAsync<ApiResponse<WorkOrder?>>(JsonOpts);
             Console.WriteLine(str);
             return str;
         } catch (Exception ex)

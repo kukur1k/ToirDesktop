@@ -16,7 +16,7 @@ public record ApiResponse<T>
 );
 
 public record WorkOrder(
-    string Id,
+    int Id,
     string Eq,
     string Priority,
     string ColorCodePriority,

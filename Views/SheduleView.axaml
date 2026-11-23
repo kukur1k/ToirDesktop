@@ -47,7 +47,8 @@
                           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                             <Button Content="Изменить" Background="Transparent"></Button>
                             <Button Content="Удалить" Background="Transparent"></Button>
-                            <Button Content="Создать заявку" Command="{Binding $parent[DataContext].CreateWoItemCommand}" CommandParameter="{Binding }" Background="Transparent"></Button>
+                            <Button Content="Создать заявку" Command="{Binding $parent[UserControl].DataContext.CreateWoItemCommand}"
+                             CommandParameter="{Binding }" Background="Transparent"></Button>
                           </StackPanel>
                         </DataTemplate>
                     </DataGridTemplateColumn>

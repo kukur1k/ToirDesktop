@@ -17,10 +17,11 @@ public partial class CreateWoBySheduleViewModel : ViewModelBase
     [ObservableProperty] public EqTableItem _selectedTypeTo;
     [ObservableProperty] public string _selectedStartDate;
     [ObservableProperty] public string _selectedEndDate;
-    [ObservableProperty] public string _reason;
+
+    // [ObservableProperty] public string _reason; он только для аварийных, ткт не нужен
     [ObservableProperty] public string _description;
     [ObservableProperty] public List<TypeToItem> _typesTo;
-    string[] Prior {get; } = {"низкий", "средний", "высокий", "критический"};
+    public string[] Prior {get; } = {"низкий", "средний", "высокий", "критический"};
     [ObservableProperty] public string _selectedPrior;
     [ObservableProperty] public SheduleToItem _sheduleItem;
 
@@ -33,24 +34,62 @@ public partial class CreateWoBySheduleViewModel : ViewModelBase
 
 
     [RelayCommand]
-    public async Task<string> CreateWo()
+    public async Task<WorkOrder?> CreateWo()
     {
+         try
+    {
+        if (string.IsNullOrWhiteSpace(SelectedStartDate) ||
+            string.IsNullOrWhiteSpace(SelectedEndDate))
+        {
+            ErrorText = "Укажите даты начала и окончания";
+            HasError = true;
+            return null;
+        }
+
+        if (string.IsNullOrWhiteSpace(SelectedPrior))
+        {
+            ErrorText = "Выберите приоритет";
+            HasError = true;
+            return null;
+        }
+
         var wo = new WorkOrderRequest(
             "плановая",
             SelectedPrior,
             "создана",
-            Description,
-            Reason,
+            Description ?? "",
+            null,
             DateTime.Parse(SelectedStartDate),
             DateTime.Parse(SelectedEndDate)
         );
 
         var res = await ApiService.Instance.PostWoBySheduleItem(wo, SheduleItem.Id);
-        Console.WriteLine(res);
-        ErrorText = "запись создана";
+
+        if (res is null)
+        {
+            ErrorText = "Сервер не вернул ответ";
+            HasError = true;
+            return null;
+        }
+
+        if (res.success != true)
+        {
+            ErrorText = res.message ?? "Ошибка создания заявки";
+            HasError = true;
+            return res.data;
+        }
+
+        ErrorText = "Заявка создана";
         HasError = true;
-        return res;
+        return res.data;
+    }
+    catch (Exception ex)
+    {
+        ErrorText = ex.Message;
+        HasError = true;
+        return null;
     }
 
 
+    }
 }
