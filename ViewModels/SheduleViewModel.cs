@@ -24,12 +24,15 @@ public partial class SheduleViewModel : ViewModelBase
 															"выполняется",
 															"выполнено",
 															"отменено",
-															"просрочено"};
+															"просрочено", "все статусы"};
+
+     [ObservableProperty] public string _selectedStatus = "все статусы";                                        
 
     public SheduleViewModel(MainWindowViewModel main)
     {
         _main = main;
         _ = LoadDataAsync();
+        _ = ClearDateFiltred();
     }
 
 
@@ -63,13 +66,14 @@ public partial class SheduleViewModel : ViewModelBase
 
 
 
-    [ObservableProperty] public DateTime? _selectedDate = null;
+    [ObservableProperty] public DateTimeOffset? _selectedDate = DateTimeOffset.Now;
 
     [ObservableProperty] public List<AppointmentModel> _appointments;
 
 
-    partial void OnSelectedDateChanged(DateTime? value)
+    partial void OnSelectedDateChanged(DateTimeOffset? value)
     {
+        Console.WriteLine(value);
         UpdateFilteredSchedule();
     }
 
@@ -87,4 +91,14 @@ public partial class SheduleViewModel : ViewModelBase
             .ToList();
     }
     
+    public async Task<string> ClearDateFiltred()
+    {
+        var data = await ApiService.Instance.GetSheduleTo(new sheduleFiltersRequest(null, null, null, null));
+        if (data == null)
+        {
+            return "error";
+        }
+        TableShedule = data;
+        return "";
+    }
 }

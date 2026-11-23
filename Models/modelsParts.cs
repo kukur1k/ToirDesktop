@@ -125,3 +125,8 @@ public record SheduleToItem(
 );
 
 public record sheduleFiltersRequest(string? status, string? typeTo, DateOnly? dateStart, DateOnly? dateEnd);
+
+
+public record SheduleToRequest(DateOnly Date, int ToId, int BrigadeId, int EqId);
+
+public record TypeToItem(int Id, string Title, string Description, string interval);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -224,6 +225,36 @@ public class ApiService
             Console.WriteLine(ex.Message);
             return null;
         }
+    }
+
+    public async Task<string?> PostSheduleItemAsync(SheduleToRequest req)
+    {
+        try
+        {
+            var res = await client.PostAsJsonAsync("/Shedule-to", req);
+            var str = await res.Content.ReadAsStringAsync();
+            Console.WriteLine(str);
+            return str;
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+    }
+
+    
+    public async Task<List<TypeToItem?>> GetTypesTo()
+    {
+        try
+        {
+            var res = await client.GetFromJsonAsync<ApiResponse<List<TypeToItem?>>>("/types-to");
+            return res?.data;
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+     
     }
 
 }
