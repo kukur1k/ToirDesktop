@@ -130,3 +130,6 @@ public record sheduleFiltersRequest(string? status, string? typeTo, DateOnly? da
 public record SheduleToRequest(DateOnly Date, int ToId, int BrigadeId, int EqId);
 
 public record TypeToItem(int Id, string Title, string Description, string interval);
+
+
+public record WorkOrderRequest(string TypeWo, string Priority, string StatusWo, string Description, string? Reason, DateTime dateStart, DateTime dateEnd);

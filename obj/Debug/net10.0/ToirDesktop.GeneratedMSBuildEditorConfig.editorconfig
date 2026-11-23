@@ -9,7 +9,7 @@ build_property.AvaloniaNameGeneratorAttachDevTools = true
 build_property.AvaloniaUseCompiledBindingsByDefault = true
 build_property.AvaloniaMainPackageVersion = 12.1.4
 build_property.AvaloniaPreviewerNetCoreToolPath = C:\Users\pc\.nuget\packages\avalonia\12.1.4\buildTransitive\\..\tools\net8.0\designer\Avalonia.Designer.HostApp.dll
-build_property.AvaloniaResourcePaths = C:\ProfiProjects\ToirDesktop\Assets\avalonia-logo.ico,C:\ProfiProjects\ToirDesktop\App.axaml,C:\ProfiProjects\ToirDesktop\Views\CreateSheduleView.axaml,C:\ProfiProjects\ToirDesktop\Views\DashboardView.axaml,C:\ProfiProjects\ToirDesktop\Views\EditEqWindowView.axaml,C:\ProfiProjects\ToirDesktop\Views\EqDetailsView.axaml,C:\ProfiProjects\ToirDesktop\Views\EqInfoCardView.axaml,C:\ProfiProjects\ToirDesktop\Views\EquipmentView.axaml,C:\ProfiProjects\ToirDesktop\Views\HistoryTOCardView.axaml,C:\ProfiProjects\ToirDesktop\Views\LoginView.axaml,C:\ProfiProjects\ToirDesktop\Views\MainWindow.axaml,C:\ProfiProjects\ToirDesktop\Views\OrdersByEqView.axaml,C:\ProfiProjects\ToirDesktop\Views\SheduleView.axaml
+build_property.AvaloniaResourcePaths = C:\ProfiProjects\ToirDesktop\Assets\avalonia-logo.ico,C:\ProfiProjects\ToirDesktop\App.axaml,C:\ProfiProjects\ToirDesktop\Views\CreateSheduleView.axaml,C:\ProfiProjects\ToirDesktop\Views\CreateWoBySheduleView.axaml,C:\ProfiProjects\ToirDesktop\Views\DashboardView.axaml,C:\ProfiProjects\ToirDesktop\Views\EditEqWindowView.axaml,C:\ProfiProjects\ToirDesktop\Views\EqDetailsView.axaml,C:\ProfiProjects\ToirDesktop\Views\EqInfoCardView.axaml,C:\ProfiProjects\ToirDesktop\Views\EquipmentView.axaml,C:\ProfiProjects\ToirDesktop\Views\HistoryTOCardView.axaml,C:\ProfiProjects\ToirDesktop\Views\LoginView.axaml,C:\ProfiProjects\ToirDesktop\Views\MainWindow.axaml,C:\ProfiProjects\ToirDesktop\Views\OrdersByEqView.axaml,C:\ProfiProjects\ToirDesktop\Views\SheduleView.axaml
 build_property.TargetFramework = net10.0
 build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v10.0
@@ -32,6 +32,9 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [C:/ProfiProjects/ToirDesktop/Views/CreateSheduleView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/ProfiProjects/ToirDesktop/Views/CreateWoBySheduleView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [C:/ProfiProjects/ToirDesktop/Views/DashboardView.axaml]

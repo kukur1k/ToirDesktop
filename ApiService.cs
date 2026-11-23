@@ -242,6 +242,22 @@ public class ApiService
         }
     }
 
+
+      public async Task<string?> PostWoBySheduleItem(WorkOrderRequest req, int sheduleId)
+    {
+        try
+        {
+            var res = await client.PostAsJsonAsync($"/{sheduleId:Int}/work-order", req);
+            var str = await res.Content.ReadAsStringAsync();
+            Console.WriteLine(str);
+            return str;
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+    }
+
     
     public async Task<List<TypeToItem?>> GetTypesTo()
     {

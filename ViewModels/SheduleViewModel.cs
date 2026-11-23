@@ -129,4 +129,30 @@ public partial class SheduleViewModel : ViewModelBase
 
         await LoadDataAsync();
     }
+
+
+     [RelayCommand]
+    public async Task CreateWoItem(SheduleToItem toItem)
+    {
+        var modal = new Window
+        {
+            Content = new CreateWoBySheduleView
+            {
+                DataContext = new CreateWoBySheduleViewModel(_main, toItem)
+            },
+            Title = "Создание заявки по записи ТО",
+            Height = 450,
+            Width = 350,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
+
+        };
+
+        if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            await modal.ShowDialog(desktop.MainWindow);
+        }
+
+        await LoadDataAsync();
+    }
+
 }
