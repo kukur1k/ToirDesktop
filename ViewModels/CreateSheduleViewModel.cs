@@ -17,7 +17,8 @@ public partial class CreateSheduleViewModel : ViewModelBase
     [ObservableProperty] public List<TypeToItem> _typesTo;
     [ObservableProperty] public TypeToItem _selectedTypeTo;
 
-     [ObservableProperty] public string _selectedDate;
+
+     [ObservableProperty] public DateTimeOffset? _selectedDate;
 
       [ObservableProperty] public string _errorText = string.Empty;
        [ObservableProperty] public bool _hasError = false;
@@ -57,7 +58,7 @@ public partial class CreateSheduleViewModel : ViewModelBase
     [RelayCommand]
     public async Task<string> CreateSheduleItem()
     {  
-        var req = new SheduleToRequest(DateOnly.Parse(SelectedDate), SelectedTypeTo.Id, 1, Convert.ToInt32(SelectedEq.Id));
+        var req = new SheduleToRequest(DateOnly.Parse(SelectedDate?.ToString("yyyy-MM-dd")), SelectedTypeTo.Id, 1, Convert.ToInt32(SelectedEq.Id));
         var res = await ApiService.Instance.PostSheduleItemAsync(req);
         Console.WriteLine(res);
         ErrorText = "запись создана";

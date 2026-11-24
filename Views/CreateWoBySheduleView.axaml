@@ -10,8 +10,14 @@
 
             <ScrollViewer>
                  <StackPanel Margin="15">
-                    <TextBox Margin="0 10" Text="{Binding SelectedStartDate}" PlaceholderText="Плановая дата начала"></TextBox>
-                    <TextBox Margin="0 10" Text="{Binding SelectedEndDate}" PlaceholderText="Плановая дата окончания"></TextBox>
+                     <StackPanel Spacing="5">
+                      <TextBlock Text="Плановая дата начала:"></TextBlock> 
+                         <DatePicker SelectedDate="{Binding SelectedStartDate}"></DatePicker>
+                    </StackPanel>
+                     <StackPanel Spacing="5">
+                      <TextBlock Text="Плановая дата окончания:"></TextBlock> 
+                         <DatePicker SelectedDate="{Binding SelectedEndDate}"></DatePicker>
+                    </StackPanel>
                     <TextBox Height="200" Margin="0 5" HorizontalAlignment="Stretch" PlaceholderText="Описание" Text="{Binding Description}"></TextBox>
                     <ComboBox PlaceholderText="Приоритет" ItemsSource="{Binding Prior}" SelectedItem="{Binding SelectedPrior}"></ComboBox>
                     <Button Margin="0 10" Content="Создать заявку" Command="{Binding CreateWoCommand}"></Button>

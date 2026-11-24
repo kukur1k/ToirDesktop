@@ -9,9 +9,15 @@
  
              <ScrollViewer>
                  <StackPanel Margin="15">
-                   <ComboBox Margin="0 10" ItemsSource="{Binding EqList}" SelectedItem="{Binding SelectedEq}"></ComboBox>
-                   <ComboBox Margin="0 10" ItemsSource="{Binding TypesTo}" SelectedItem="{Binding SelectedTypeTo}"></ComboBox>
-                    <TextBox Margin="0 10" Text="{Binding SelectedDate}" PlaceholderText="Плановая дата"></TextBox>
+                   <ComboBox Margin="0 10" ItemsSource="{Binding EqList}" DisplayMemberBinding="{Binding Name}"
+                    PlaceholderText="Оборудование" SelectedItem="{Binding SelectedEq}"></ComboBox>
+                   <ComboBox Margin="0 10" ItemsSource="{Binding TypesTo}" DisplayMemberBinding="{Binding Title}"
+                    PlaceholderText="Тип ТО" SelectedItem="{Binding SelectedTypeTo}"></ComboBox>
+                    <StackPanel Spacing="5">
+                      <TextBlock Text="Плановая дата:"></TextBlock> 
+                         <DatePicker x:Name="PlanPicker" SelectedDate="{Binding SelectedDate}"></DatePicker>
+                    </StackPanel>
+                   
                     <Button Margin="0 10" Content="Создать запись графика" Command="{Binding CreateSheduleItemCommand}"></Button>
                     <TextBlock Text="{Binding ErrorText}" IsVisible="{Binding HasError}"></TextBlock>
                   </StackPanel>

@@ -27,10 +27,20 @@
                 </StackPanel>
              <DataGrid Grid.Row="1" HorizontalScrollBarVisibility="Visible" GridLinesVisibility="All" BorderBrush="#666" BorderThickness="1"
               IsReadOnly="True" CanUserResizeColumns="True" ItemsSource="{Binding FilteredShedule}">
+
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Оборудование" Width="Auto" Binding="{Binding EqName}"></DataGridTextColumn>
+                
+                    <DataGridTextColumn Header="Оборудование" Width="Auto" Binding="{Binding EqName}" ></DataGridTextColumn>
                     <DataGridTextColumn Header="Вид ТО" Width="70" Binding="{Binding ToTitle}"></DataGridTextColumn>
-                    <DataGridTextColumn Header="Плановая дата" Width="Auto" Binding="{Binding Date}"></DataGridTextColumn>
+                    <!-- <DataGridTextColumn Header="Плановая дата" Width="Auto" Binding="{Binding Date}"></DataGridTextColumn> -->
+
+                    <DataGridTemplateColumn Header="Плановая дата" Width="Auto" >
+                      <DataTemplate>
+                          <StackPanel VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="{Binding Color}">
+                            <TextBlock Margin="15 10" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Date}"></TextBlock>
+                          </StackPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn>
 
                     <DataGridTemplateColumn Header="Статус" Width="Auto">
                         <DataTemplate>
@@ -40,13 +50,11 @@
                         </DataTemplate>
                     </DataGridTemplateColumn>
 
-                     <DataGridTextColumn Header="Ответственная бригада" Width="*" Binding="{Binding BrigadeName}"></DataGridTextColumn>
+                     <DataGridTextColumn Header="Ответственная бригада" Width="Auto" Binding="{Binding BrigadeName}"></DataGridTextColumn>
 
-                     <DataGridTemplateColumn Header="Действия" Width="Auto">
+                     <DataGridTemplateColumn Header="Действия" Width="*">
                         <DataTemplate>
                           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <Button Content="Изменить" Background="Transparent"></Button>
-                            <Button Content="Удалить" Background="Transparent"></Button>
                             <Button Content="Создать заявку" Command="{Binding $parent[UserControl].DataContext.CreateWoItemCommand}"
                              CommandParameter="{Binding }" Background="Transparent"></Button>
                           </StackPanel>

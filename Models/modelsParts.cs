@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Dynamic;
 
 namespace ToirDesktop;
 
@@ -114,15 +115,19 @@ public class User
 
 public record SheduleToItem(
     int Id,
-    string Date, 
+    string Date,
     int BrigadeId,
     int EqId,
     string StatusTo,
     string StatusColor,
     string ToTitle,
     string BrigadeName,
-    string EqName
-);
+    string EqName,
+    string? Color = null
+)
+{
+    public string? Color {get; set;} = Color;
+}
 
 public record sheduleFiltersRequest(string? status, string? typeTo, DateOnly? dateStart, DateOnly? dateEnd);
 

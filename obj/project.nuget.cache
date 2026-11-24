@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "sxgnmX64E+A=",
+  "dgSpecHash": "5lQQV8eBlLI=",
   "success": true,
-  "projectFilePath": "D:\\C#_Project\\PROFI_TRENNING\\new\\ToirDesktop\\ToirDesktop.csproj",
+  "projectFilePath": "C:\\ProfiProjects\\ToirDesktop\\ToirDesktop.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\pc\\.nuget\\packages\\avalonia\\12.1.4\\avalonia.12.1.4.nupkg.sha512",
     "C:\\Users\\pc\\.nuget\\packages\\avalonia.angle.windows.natives\\2.1.27548.20260419\\avalonia.angle.windows.natives.2.1.27548.20260419.nupkg.sha512",

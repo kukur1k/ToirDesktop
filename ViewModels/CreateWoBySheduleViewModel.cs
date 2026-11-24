@@ -15,8 +15,8 @@ public partial class CreateWoBySheduleViewModel : ViewModelBase
        [ObservableProperty] public bool _hasError = false;
 
     [ObservableProperty] public EqTableItem _selectedTypeTo;
-    [ObservableProperty] public string _selectedStartDate;
-    [ObservableProperty] public string _selectedEndDate;
+    [ObservableProperty] public DateTimeOffset? _selectedStartDate;
+    [ObservableProperty] public DateTimeOffset? _selectedEndDate;
 
     // [ObservableProperty] public string _reason; он только для аварийных, ткт не нужен
     [ObservableProperty] public string _description;
@@ -29,7 +29,7 @@ public partial class CreateWoBySheduleViewModel : ViewModelBase
     {
         _main = main;
         SheduleItem = sheduleItem;
-        SelectedStartDate = sheduleItem.Date;
+        SelectedStartDate = DateTimeOffset.Parse(sheduleItem.Date);
     }
 
 
@@ -38,8 +38,8 @@ public partial class CreateWoBySheduleViewModel : ViewModelBase
     {
          try
     {
-        if (string.IsNullOrWhiteSpace(SelectedStartDate) ||
-            string.IsNullOrWhiteSpace(SelectedEndDate))
+        if (string.IsNullOrWhiteSpace(SelectedStartDate?.ToString("yyyy-MM-dd")) ||
+            string.IsNullOrWhiteSpace(SelectedEndDate?.ToString("yyyy-MM-dd")))
         {
             ErrorText = "Укажите даты начала и окончания";
             HasError = true;
@@ -59,8 +59,8 @@ public partial class CreateWoBySheduleViewModel : ViewModelBase
             "создана",
             Description ?? "",
             null,
-            DateTime.Parse(SelectedStartDate),
-            DateTime.Parse(SelectedEndDate)
+            DateTime.Parse(SelectedStartDate?.ToString("yyyy-MM-dd")),
+            DateTime.Parse(SelectedEndDate?.ToString("yyyy-MM-dd"))
         );
 
         var res = await ApiService.Instance.PostWoBySheduleItem(wo, SheduleItem.Id);

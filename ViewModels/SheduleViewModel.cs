@@ -49,6 +49,22 @@ public partial class SheduleViewModel : ViewModelBase
             return "error";
         }
         TableShedule = data;
+
+        foreach(var item in TableShedule)
+        {
+            var date = DateTime.Parse(item.Date).Date;
+            var today = DateTime.Today;
+
+            if (date <= today)
+            {
+                item.Color = "rgb(255,0,0)";
+            }
+            if ((date - today).TotalDays <= 3)
+            {
+                item.Color = "rgb(255,255,0)";
+            }
+        }
+
         UpdateFilteredSchedule();
 
         Appointments = 
