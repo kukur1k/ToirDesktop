@@ -15,7 +15,8 @@
                         <TextBlock Text="{Binding CardTo.EquipmentName , StringFormat='Наименование оборудования: {0}'}"></TextBlock>
                         
                         <StackPanel HorizontalAlignment="Left">
-                                <ItemsControl ItemsSource="{Binding CardTo.History}">
+                                <ScrollViewer>
+                                         <ItemsControl ItemsSource="{Binding CardTo.History}">
                                         <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
                                                         <StackPanel Margin="5">
@@ -32,6 +33,8 @@
                                                 </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                 </ItemsControl>
+                                </ScrollViewer>
+                               
                         </StackPanel>
                        
                 </StackPanel>

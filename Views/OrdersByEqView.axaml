@@ -12,8 +12,8 @@
          
         <TextBlock FontSize="16" FontWeight="Bold" Margin="10" Text="Заявки по оборудованию"></TextBlock>
         
-  
-             <ItemsControl ItemsSource="{Binding WorkOrders}" HorizontalAlignment="Left">
+            <ScrollViewer>
+                 <ItemsControl ItemsSource="{Binding WorkOrders}" HorizontalAlignment="Left">
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="#666" BorderThickness="1" Background="Azure" Margin="5">
@@ -37,6 +37,8 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+            </ScrollViewer>
+            
        
     </StackPanel>
     
