@@ -18,8 +18,9 @@
                       <TextBlock Text="Плановая дата окончания:"></TextBlock> 
                          <DatePicker SelectedDate="{Binding SelectedEndDate}"></DatePicker>
                     </StackPanel>
-                    <ComboBox PlaceholderText="Приоритет" ItemsSource="{Binding Prior}" SelectedItem="{Binding SelectedPrior}"></ComboBox>
-                    <ComboBox PlaceholderText="Тип заявки" ItemsSource="{Binding TypeWo}" SelectedItem="{Binding SelectedTypeWo}"></ComboBox>
+                    <ComboBox PlaceholderText="Приоритет" Margin="0 10" ItemsSource="{Binding Prior}" SelectedItem="{Binding SelectedPrior}"></ComboBox>
+                    <ComboBox PlaceholderText="Тип заявки" Margin="0 10"  ItemsSource="{Binding TypeWo}" SelectedItem="{Binding SelectedTypeWo}"></ComboBox>
+                    <ComboBox PlaceholderText="Бригада" Margin="0 10"  ItemsSource="{Binding BrigList}" SelectedItem="{Binding SelectedBrig}"></ComboBox>
                     <ComboBox PlaceholderText="Оборудование" ItemsSource="{Binding EqList}" DisplayMemberBinding="{Binding Name}" SelectedItem="{Binding SelectedEq}"></ComboBox>
                       <TextBox Height="200" Margin="0 5" HorizontalAlignment="Stretch" PlaceholderText="Описание" Text="{Binding Description}"></TextBox>
                         <TextBox Height="200" Margin="0 5" HorizontalAlignment="Stretch" PlaceholderText="Причина" Text="{Binding Reason}"></TextBox>

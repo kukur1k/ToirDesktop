@@ -23,6 +23,11 @@ public partial class CreateWoViewModel : ViewModelBase
     [ObservableProperty] public List<EqTableItem> _eqList;
     
     [ObservableProperty] public EqTableItem _selectedEq;
+
+    [ObservableProperty] public List<Brigade> _brigList;
+    
+    [ObservableProperty] public Brigade _selectedBrig;
+    
     
 
 
@@ -35,6 +40,19 @@ public partial class CreateWoViewModel : ViewModelBase
             return "error";
         }
         EqList = res;
+        return "";
+
+    }
+
+    public async Task<string> LoadBrig()
+    {  
+        var res = await ApiService.Instance.GetBrigades();
+        if (res is null)
+        {
+            BrigList = new List<Brigade?>();
+            return "error";
+        }
+        BrigList = res;
         return "";
 
     }
@@ -54,6 +72,7 @@ public partial class CreateWoViewModel : ViewModelBase
     {
         _main = main;
         _ = LoadTableEqAsync();
+        _ = LoadBrig();
     }
 
 
@@ -82,7 +101,7 @@ public partial class CreateWoViewModel : ViewModelBase
             SelectedPrior,
             "создана",
             Convert.ToInt32(SelectedEq.Id),
-            1, // бригада 1 пока тестовая, для бригад надо ендпоинт get в апи
+            SelectedBrig.Id,
             Description ?? "",
             SelectedTypeWo == "аварийная" ? Reason : null,
             DateTime.Parse(SelectedStartDate?.ToString("yyyy-MM-dd")),

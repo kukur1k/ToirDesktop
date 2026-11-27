@@ -346,4 +346,18 @@ public class ApiService
      
     }
 
+    public async Task<List<Brigade?>> GetBrigades()
+    {
+        try
+        {
+            var res = await client.GetFromJsonAsync<ApiResponse<List<Brigade?>>>("/brigades");
+            return res?.data;
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+     
+    }
+
 }
