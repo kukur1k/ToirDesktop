@@ -138,3 +138,5 @@ public record TypeToItem(int Id, string Title, string Description, string interv
 
 
 public record WorkOrderRequest(string TypeWo, string Priority, string StatusWo, string Description, string? Reason, DateTime dateStart, DateTime dateEnd);
+
+    public record FullWorkOrderRequest(string TypeWo, string Priority, string StatusWo, int EqId, int brigadeId, string Description, string? Reason, DateTime dateStart, DateTime dateEnd);

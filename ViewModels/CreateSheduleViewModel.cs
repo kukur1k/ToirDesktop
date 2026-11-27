@@ -17,6 +17,7 @@ public partial class CreateSheduleViewModel : ViewModelBase
     [ObservableProperty] public List<TypeToItem> _typesTo;
     [ObservableProperty] public TypeToItem _selectedTypeTo;
 
+    [ObservableProperty] public string _reason;
 
      [ObservableProperty] public DateTimeOffset? _selectedDate;
 

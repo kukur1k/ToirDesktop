@@ -57,10 +57,17 @@ public partial class SheduleViewModel : ViewModelBase
     {
         _ = LoadDataAsync();
     }
-
     partial void OnSelectedStatusChanged(string value)
     {
         _ = LoadDataAsync();
+    }
+    partial void OnSelectedStartDateChanged(DateTimeOffset? value)
+    {
+         _ = LoadDataAsync();
+    }
+    partial void OnSelectedEndDateChanged(DateTimeOffset? value)
+    {
+         _ = LoadDataAsync();
     }
 
     private async Task<string> LoadTypesToAsync()
@@ -71,13 +78,22 @@ public partial class SheduleViewModel : ViewModelBase
         return "";
     }
 
+
+     [ObservableProperty] public DateTimeOffset? _selectedStartDate = null;
+    [ObservableProperty] public DateTimeOffset? _selectedEndDate = null;
+
     private async Task<string> LoadDataAsync()
     {
         var typeTo = SelectedTypeTo?.Title;
 
         // по идее в задании 1 дата, можно поменять на 1 параметр в апи
-        var data = await ApiService.Instance.GetSheduleTo(new sheduleFiltersRequest(SelectedStatus == "все статусы" ? null : SelectedStatus,
-         typeTo, null, null));
+        var data = await ApiService.Instance.GetSheduleTo(new sheduleFiltersRequest(
+            SelectedStatus == "все статусы" ? null : SelectedStatus,
+            typeTo,
+            SelectedStartDate == null ? null : DateOnly.Parse(SelectedStartDate?.ToString("yyyy-MM-dd")),
+            SelectedEndDate == null ? null : DateOnly.Parse(SelectedEndDate?.ToString("yyyy-MM-dd"))
+        ));
+
 
          //может фильтровать прям здесь без параметров ендпоинта просто к null null накидывать linq, как будто так проще
         if (data == null)

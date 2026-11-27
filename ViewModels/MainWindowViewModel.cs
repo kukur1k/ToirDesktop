@@ -39,6 +39,9 @@ public partial class MainWindowViewModel : ViewModelBase
 
     [RelayCommand]
     public void GoToDashboardPage() => CurrentPage = new DashboardViewModel(this);
+    
+    [RelayCommand]
+    public void GoToOrdersPage() => CurrentPage = new OrdersViewModel(this);
 
    [RelayCommand]
     public void GoToEquipmentPage() => CurrentPage = new EquipmentViewModel(this);

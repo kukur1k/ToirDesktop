@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="using:ToirDesktop.ViewModels"
+             x:DataType="vm:CreateWoViewModel"
+             x:Class="ToirDesktop.Views.CreateWoView">
+
+
+            <ScrollViewer>
+                 <StackPanel Margin="15">
+                     <StackPanel Spacing="5">
+                      <TextBlock Text="Плановая дата начала:"></TextBlock> 
+                         <DatePicker SelectedDate="{Binding SelectedStartDate}"></DatePicker>
+                    </StackPanel>
+                     <StackPanel Spacing="5">
+                      <TextBlock Text="Плановая дата окончания:"></TextBlock> 
+                         <DatePicker SelectedDate="{Binding SelectedEndDate}"></DatePicker>
+                    </StackPanel>
+                    <ComboBox PlaceholderText="Приоритет" ItemsSource="{Binding Prior}" SelectedItem="{Binding SelectedPrior}"></ComboBox>
+                    <ComboBox PlaceholderText="Тип заявки" ItemsSource="{Binding TypeWo}" SelectedItem="{Binding SelectedTypeWo}"></ComboBox>
+                    <ComboBox PlaceholderText="Оборудование" ItemsSource="{Binding EqList}" DisplayMemberBinding="{Binding Name}" SelectedItem="{Binding SelectedEq}"></ComboBox>
+                      <TextBox Height="200" Margin="0 5" HorizontalAlignment="Stretch" PlaceholderText="Описание" Text="{Binding Description}"></TextBox>
+                        <TextBox Height="200" Margin="0 5" HorizontalAlignment="Stretch" PlaceholderText="Причина" Text="{Binding Reason}"></TextBox>
+                    <Button Margin="0 10" Content="Создать заявку" Command="{Binding CreateWoCommand}"></Button>
+                    <TextBlock Text="{Binding ErrorText}" IsVisible="{Binding HasError}"></TextBlock>
+                  </StackPanel>
+             </ScrollViewer>
+
+</UserControl>

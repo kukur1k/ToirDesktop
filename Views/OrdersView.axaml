@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ToirDesktop.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:OrdersViewModel"
+             x:Class="ToirDesktop.Views.OrdersView">
+
+             <ScrollViewer>
+                <StackPanel Margin="15">
+                    <TextBlock FontSize="16" FontWeight="Bold" Margin="10" Text="Заявки"></TextBlock>
+
+                     <TextBlock FontSize="14" FontWeight="Bold" Margin="10" Text="Заявки"></TextBlock>
+
+                     <StackPanel>
+                      <Button Margin="0 15" Content="Создать заявку" Command="{Binding CreateWoItemCommand}"></Button>
+                     </StackPanel>
+
+                  <StackPanel HorizontalAlignment="Stretch">
+                      <DataGrid ItemsSource="{Binding Table}"
+                                  GridLinesVisibility="All"
+                                  BorderBrush="#666" BorderThickness="1"
+                                  IsReadOnly="True"
+                                  CanUserResizeColumns="True">
+                      <DataGrid.Columns>
+                          <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="90" />
+                          <DataGridTextColumn Header="Оборудование" Binding="{Binding Eq}" Width="*" />
+
+                          <DataGridTemplateColumn Header="Приоритет" Width="*">
+                            <DataTemplate>
+                              <StackPanel Background="{Binding ColorCodePriority}">
+                                <TextBlock HorizontalAlignment="Center"
+                                            Text="{Binding Priority}"></TextBlock>
+                              </StackPanel>
+                            </DataTemplate>
+                          </DataGridTemplateColumn>
+
+                             <DataGridTemplateColumn Header="Статус" Width="*">
+                            <DataTemplate>
+                              <StackPanel Background="{Binding StatusColor}">
+                                <TextBlock  HorizontalAlignment="Center" 
+                                            Text="{Binding Status}"></TextBlock>
+                              </StackPanel>
+                            </DataTemplate>
+                          </DataGridTemplateColumn>
+
+                          <DataGridTextColumn Header="Бригада" Binding="{Binding Brigade}" Width="*" />
+                          <DataGridTextColumn Header="Дата начала" Binding="{Binding DateStart}" Width="*" />
+                          <DataGridTextColumn Header="Причина" Binding="{Binding Reason}" Width="*" />
+
+                          <DataGridTemplateColumn Header="Действия" Width="*">
+                            <DataTemplate>
+                              <Button Content="Подробнее" HorizontalAlignment="Stretch"></Button>
+                            </DataTemplate>
+                          </DataGridTemplateColumn>
+                          
+                      </DataGrid.Columns>
+                    </DataGrid>
+
+                  </StackPanel>
+
+                </StackPanel>
+                
+             </ScrollViewer>
+    
+
+</UserControl>

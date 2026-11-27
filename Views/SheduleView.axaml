@@ -26,6 +26,10 @@
                   <ComboBox ItemsSource="{Binding Statuses}"  SelectedItem="{Binding SelectedStatus}"></ComboBox>
                   <ComboBox ItemsSource="{Binding TypesToList}" PlaceholderText="тип ТО (все)" SelectedItem="{Binding SelectedTypeTo}" DisplayMemberBinding="{Binding Title}"></ComboBox>
                   <Button Content="Сбросить фильтры" Command="{Binding ClearFiltersCommand}"></Button>
+
+                  <DatePicker SelectedDate="{Binding SelectedStartDate}"></DatePicker>
+                  <DatePicker SelectedDate="{Binding SelectedEndDate}"></DatePicker>
+
                 </StackPanel>
              <DataGrid Grid.Row="1" HorizontalScrollBarVisibility="Visible" GridLinesVisibility="All" BorderBrush="#666" BorderThickness="1"
               IsReadOnly="True" CanUserResizeColumns="True" ItemsSource="{Binding FilteredShedule}">

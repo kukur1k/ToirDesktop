@@ -242,6 +242,34 @@ public class ApiService
                 path += $"&typeTo={filters.typeTo}";
             }
         }
+
+        if (filters.dateStart is not null)
+        {
+            var dateStart = filters.dateStart?.ToString("yyyy-MM-dd");
+            if (!hasFirst)
+            {
+                path += $"?dateStart={dateStart}";
+                hasFirst = true;
+            }
+            else
+            {
+                path += $"&dateStart={dateStart}";
+            }
+        }
+
+        if (filters.dateEnd is not null)
+        {
+            var dateEnd = filters.dateEnd?.ToString("yyyy-MM-dd");
+            if (!hasFirst)
+            {
+                path += $"?dateEnd={dateEnd}";
+                hasFirst = true;
+            }
+            else
+            {
+                path += $"&dateEnd={dateEnd}";
+            }
+        }
         
 
         try
@@ -286,6 +314,22 @@ public class ApiService
             return null;
         }
     }
+
+     public async Task<ApiResponse<WorkOrder?>> PostWoItem(FullWorkOrderRequest req)
+    {
+        try
+        {
+            var res = await client.PostAsJsonAsync($"/work-orders", req, JsonOpts);
+            var str = await res.Content.ReadFromJsonAsync<ApiResponse<WorkOrder?>>(JsonOpts);
+            Console.WriteLine(str);
+            return str;
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+    }
+
 
     
     public async Task<List<TypeToItem?>> GetTypesTo()

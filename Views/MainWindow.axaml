@@ -79,7 +79,12 @@
                         <Button Background="Transparent"
                           Command="{Binding GoToSheduleCommand}"
                           HorizontalAlignment="Center">
-                            <TextBlock Text="ГрафикТО"></TextBlock>
+                            <TextBlock Text="График ТО"></TextBlock>
+                        </Button>
+                          <Button Background="Transparent"
+                          Command="{Binding GoToOrdersPageCommand}"
+                          HorizontalAlignment="Center">
+                            <TextBlock Text="Заявки"></TextBlock>
                         </Button>
                     </StackPanel>
                 </Border>
