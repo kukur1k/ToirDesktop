@@ -215,9 +215,38 @@ public class ApiService
 
     public async Task<List<SheduleToItem>?> GetSheduleTo(sheduleFiltersRequest filters)
     {
+        var path = "/Shedule-to/calendar-to";
+        bool hasFirst = false;
+        if (filters.status != "все статусы" && !String.IsNullOrWhiteSpace(filters.status))
+        {
+            if (!hasFirst)
+            {
+                path += $"?status={filters.status}";
+                hasFirst = true;
+            }
+            else
+            {
+                path += $"&status={filters.status}";
+            }
+        }
+
+        if (filters.typeTo != "все типы" && filters.typeTo is not null)
+        {
+            if (!hasFirst)
+            {
+                path += $"?typeTo={filters.typeTo}";
+                hasFirst = true;
+            }
+            else
+            {
+                path += $"&typeTo={filters.typeTo}";
+            }
+        }
+        
+
         try
         {
-            var res = await client.GetFromJsonAsync<ApiResponse<List<SheduleToItem>?>>("/Shedule-to/calendar-to");
+            var res = await client.GetFromJsonAsync<ApiResponse<List<SheduleToItem>?>>(path);
             Console.WriteLine(res.data);
             return res.data;
         } catch (Exception ex)

@@ -30,20 +30,56 @@ public partial class SheduleViewModel : ViewModelBase
 															"отменено",
 															"просрочено", "все статусы"};
 
-     [ObservableProperty] public string _selectedStatus = "все статусы";                                        
+     [ObservableProperty] public string _selectedStatus = "все статусы"; 
+
+    [ObservableProperty] public List<TypeToItem> _typesToList;
+     [ObservableProperty] public TypeToItem? _selectedTypeTo;
+
 
     public SheduleViewModel(MainWindowViewModel main)
     {
         _main = main;
         _ = LoadDataAsync();
         _ = ClearDateFiltred();
+        _ = LoadTypesToAsync();
     }
 
 
+    [RelayCommand]
+    public async void ClearFilters()
+    {
+        SelectedStatus = "все статусы";
+        SelectedTypeTo = null;
+        _ = LoadDataAsync();
+    }
+
+    partial void OnSelectedTypeToChanged(TypeToItem value)
+    {
+        _ = LoadDataAsync();
+    }
+
+    partial void OnSelectedStatusChanged(string value)
+    {
+        _ = LoadDataAsync();
+    }
+
+    private async Task<string> LoadTypesToAsync()
+    {
+        var res = await ApiService.Instance.GetTypesTo();
+        if (res is null) return "error";
+        TypesToList = res;
+        return "";
+    }
+
     private async Task<string> LoadDataAsync()
     {
+        var typeTo = SelectedTypeTo?.Title;
+
         // по идее в задании 1 дата, можно поменять на 1 параметр в апи
-        var data = await ApiService.Instance.GetSheduleTo(new sheduleFiltersRequest(null, null, null, null));
+        var data = await ApiService.Instance.GetSheduleTo(new sheduleFiltersRequest(SelectedStatus == "все статусы" ? null : SelectedStatus,
+         typeTo, null, null));
+
+         //может фильтровать прям здесь без параметров ендпоинта просто к null null накидывать linq, как будто так проще
         if (data == null)
         {
             return "error";
@@ -85,8 +121,7 @@ public partial class SheduleViewModel : ViewModelBase
     }
 
 
-
-    [ObservableProperty] public DateTimeOffset? _selectedDate = DateTimeOffset.Now;
+    [ObservableProperty] public DateTimeOffset? _selectedDate = null;
 
     [ObservableProperty] public List<AppointmentModel> _appointments;
 
