@@ -360,4 +360,51 @@ public class ApiService
      
     }
 
+
+    public async Task<ApiResponse<WorkOrder?>> PostEnterBrigade(int woId, int brigadeId)
+    {
+        try
+        {
+            var res = await client.PostAsJsonAsync($"/work-orders/{woId}/enter-brigade?brigadeId={brigadeId}", JsonOpts);
+            var str = await res.Content.ReadFromJsonAsync<ApiResponse<WorkOrder?>>(JsonOpts);
+            Console.WriteLine(str);
+            return str;
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+    }
+
+
+    public async Task<ApiResponse<WorkOrder?>> PutCompleteWo(int woId)
+    {
+        try
+        {
+            var res = await client.PutAsJsonAsync($"/work-orders/{woId}/complete", JsonOpts);
+            var str = await res.Content.ReadFromJsonAsync<ApiResponse<WorkOrder?>>(JsonOpts);
+            Console.WriteLine(str);
+            return str;
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+    }
+
+     public async Task<ApiResponse<WorkOrder?>> PutCloseWo(int woId)
+    {
+        try
+        {
+            var res = await client.PutAsJsonAsync($"/work-orders/{woId}/close", JsonOpts);
+            var str = await res.Content.ReadFromJsonAsync<ApiResponse<WorkOrder?>>(JsonOpts);
+            Console.WriteLine(str);
+            return str;
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+    }
+
 }

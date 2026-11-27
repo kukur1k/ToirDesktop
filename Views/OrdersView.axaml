@@ -51,7 +51,8 @@
 
                           <DataGridTemplateColumn Header="Действия" Width="*">
                             <DataTemplate>
-                              <Button Content="Подробнее" HorizontalAlignment="Stretch"></Button>
+                              <Button Content="Подробнее" HorizontalAlignment="Stretch" Command="{Binding $parent[UserControl].DataContext.GoToInfoCommand}"
+                              CommandParameter="{Binding }"></Button>
                             </DataTemplate>
                           </DataGridTemplateColumn>
                           

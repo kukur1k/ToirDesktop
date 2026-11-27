@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ToirDesktop.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:OrderCardViewModel"
+             x:Class="ToirDesktop.Views.OrderCardView">
+
+
+     <StackPanel Margin="15">
+         
+        <TextBlock FontSize="16" FontWeight="Bold" Margin="10" Text="Карточка заявки"></TextBlock>
+        
+            <ScrollViewer>
+                
+              <StackPanel Spacing="5">
+                <TextBlock Text="{Binding ThisOrder.Id, StringFormat='Код заявки: {0}'}"></TextBlock>
+                <TextBlock Text="{Binding ThisOrder.Master, StringFormat='Мастер: {0}'}"></TextBlock>
+                <TextBlock Text="{Binding ThisOrder.Brigade, StringFormat='Бригада: {0}'}"></TextBlock>
+                <StackPanel Background="{Binding ThisOrder.StatusColor}"></StackPanel>
+                <TextBlock Text="{Binding ThisOrder.Status, StringFormat='Статус: {0}'}"></TextBlock>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <ComboBox ItemsSource="{Binding BrigList}" PlaceholderText="Назначить бригаду" DisplayMemberBinding="{Binding Title}" SelectedItem="{Binding SelectedNewBrigade}"></ComboBox>
+                  <Button Content="Назначить бригаду" Command="{Binding EnterBrigCommand}"></Button>
+                </StackPanel>
+                <TextBlock Text="{Binding ErrorText}" IsVisible="{Binding HasError}"></TextBlock>
+                
+                <StackPanel Orientation="Horizontal" Margin="0 20" Spacing="10">
+                  <Button Content="Завершить заявку" Background="#17DA31" Command="{Binding CompleteOrderCommand}"></Button>
+                  <Button Content="Закрыть заявку" Background="#FF5C50" Command="{Binding CloseOrderCommand}"></Button>
+                </StackPanel>
+
+              </StackPanel>
+            
+            </ScrollViewer>
+            
+       
+    </StackPanel>
+
+</UserControl>
