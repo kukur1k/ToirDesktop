@@ -62,4 +62,10 @@ public partial class OrdersViewModel : ViewModelBase
 
         await LoadTableAsync();
     }
+
+    [RelayCommand]
+    public void GoToOrderCard(TableOrderResponse wo)
+    {
+        _main.GoToOrderCard(wo);
+    }
 }

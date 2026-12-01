@@ -53,6 +53,8 @@ public partial class MainWindowViewModel : ViewModelBase
     public void GoToHistoryCardPage(int eqId) => CurrentPage = new HistoryTOCardViewModel(this, eqId);
     [RelayCommand]
     public void GoToOrdersByEqPage(int eqId) => CurrentPage = new OrdersByEqViewModel(this, eqId);
+    [RelayCommand]
+    public void GoToOrderCard(TableOrderResponse wo) => CurrentPage = new OrderCardViewModel(this, wo);
 
 
 

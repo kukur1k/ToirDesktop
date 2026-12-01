@@ -141,3 +141,5 @@ public record WorkOrderRequest(string TypeWo, string Priority, string StatusWo, 
 
 public record FullWorkOrderRequest(string TypeWo, string Priority, string StatusWo, int EqId, int brigadeId, string Description, string? Reason, DateTime dateStart, DateTime dateEnd);
 public record Brigade(int Id, string Title);
+
+public record MaterialRequest(int MaterialId, string Name, decimal quantity, decimal Cost);

@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ToirDesktop.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:OrderCardViewModel"
+             x:Class="ToirDesktop.Views.OrderCardView">
+  
+    <StackPanel Spacing="5" Margin="15">
+
+        <TextBlock FontSize="16" FontWeight="Bold" Margin="10" Text="{Binding Order.Id, StringFormat='Заявка № - {0}'}"></TextBlock>
+
+        <Border Background="#E9F356" Margin="3" BorderBrush="#666" BorderThickness="1" HorizontalAlignment="Left">
+            <StackPanel Margin="10"  Spacing="10">
+               <TextBlock FontSize="16" FontWeight="Bold" Margin="10" Text="Основная инфомация"></TextBlock>
+                <TextBlock FontSize="14" Text="{Binding Order.DateStart}"></TextBlock>
+                <TextBlock FontSize="14"  Text="{Binding Order.Master}"></TextBlock>
+                <TextBlock FontSize="14"  Text="{Binding Order.Eq}"></TextBlock>
+            </StackPanel>
+
+        </Border>
+        
+
+        <TextBlock FontSize="16" FontWeight="Bold" Margin="10" Text="Материалы по заявке"></TextBlock>
+
+        <ItemsControl ItemsSource="{Binding MatherialList}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border  Background="#72EC82" Margin="3" BorderBrush="#666" BorderThickness="1" HorizontalAlignment="Left">
+                    <Grid ColumnDefinitions="20,*">
+                      <StackPanel Margin="5" Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="*" FontSize="20" FontWeight="Bold"></TextBlock>
+                      </StackPanel>
+                      <StackPanel Margin="5" Grid.Column="1" Spacing="10">
+                        <TextBlock FontSize="14"  Text="{Binding Name}"></TextBlock>
+                        <TextBlock FontSize="14"  Text="{Binding quantity}"></TextBlock>
+                        <TextBlock FontSize="14"  Text="{Binding Cost}"></TextBlock>
+                    </StackPanel>
+                    </Grid>
+                    
+                  </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        
+    </StackPanel>
+
+</UserControl>

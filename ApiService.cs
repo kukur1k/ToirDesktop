@@ -360,4 +360,20 @@ public class ApiService
      
     }
 
+
+    public async Task<List<MaterialRequest?>> GetOrderMatherial(int woId)
+    {
+        try
+        {
+            var res = await client.GetFromJsonAsync<ApiResponse<List<MaterialRequest?>>>("/matherial/work-order/" + woId);
+            Console.WriteLine(res?.data);
+            return res?.data;
+            
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+     
+    }
 }
