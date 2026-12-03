@@ -86,6 +86,11 @@
                           HorizontalAlignment="Center">
                             <TextBlock Text="Заявки"></TextBlock>
                         </Button>
+                        <Button Background="Transparent"
+                          Command="{Binding GoToMaterialsPageCommand}"
+                          HorizontalAlignment="Center">
+                            <TextBlock Text="Материалы"></TextBlock>
+                        </Button>
                     </StackPanel>
                 </Border>
                 <Border Grid.Column="1" BorderThickness="1" Background="AliceBlue" BorderBrush="#666" Padding="1">

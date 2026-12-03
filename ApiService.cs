@@ -423,4 +423,20 @@ public class ApiService
         }
      
     }
+
+    public async Task<List<Materials?>> GetMaterials()
+    {
+        try
+        {
+            var res = await client.GetFromJsonAsync<ApiResponse<List<Materials?>>>("/matherial");
+            Console.WriteLine(res?.data);
+            return res?.data;
+            
+        } catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return null;
+        }
+     
+    }
 }

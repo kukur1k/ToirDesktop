@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ToirDesktop.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ToirDesktop.Views.MaterialsView"
+             x:DataType="vm:MaterialsViewModel">
+  
+             <ScrollViewer>
+
+              <StackPanel Margin="15" Spacing="5">
+                  <TextBlock FontSize="16" FontWeight="Bold" Margin="10" Text="Материалы"></TextBlock>
+
+                  <StackPanel Orientation="Horizontal" Spacing="20" Margin="10">
+                      <TextBlock Text="Фильтрация" FontSize="13" FontWeight="Bold"></TextBlock>
+                      <!-- <ComboBox ItemsSource="{Binding Stocks}"
+                      SelectedItem="{Binding SelectedStock}" ></ComboBox> -->
+                      <TextBox Text="{Binding SearchStr}" Watermark="Наименование"></TextBox>
+                  </StackPanel>
+
+                  <StackPanel>
+                    <DataGrid ItemsSource="{Binding MatherialList}" CanUserReorderColumns="True"
+                              BorderBrush="#666" BorderThickness="1" GridLinesVisibility="All">
+                        <DataGrid.Columns>
+                          
+                          <DataGridTextColumn Header="Наименование" Width="*"
+                          Binding="{Binding Name}"/>
+                           <DataGridTextColumn Header="Ед.изм." Width="*"
+                          Binding="{Binding UnitName}"/>
+                           <DataGridTextColumn Header="Кол-во на складе" Width="*"
+                          Binding="{Binding QuantityInStock}"/>
+                             <DataGridTextColumn Header="Мин. кол-во" Width="*"
+                          Binding="{Binding MinQuantity}"/>
+                             <DataGridTextColumn Header="Стоимость" Width="*"
+                          Binding="{Binding Cost}"/>
+                             <DataGridTextColumn Header="Полка на складе" Width="*"
+                          Binding="{Binding ShelfInStock}"/>
+                             <DataGridTextColumn Header="Ячейка на складе" Width="*"
+                          Binding="{Binding CellInStock}"/>
+                        </DataGrid.Columns>
+                      </DataGrid>
+                  </StackPanel>
+                  
+              </StackPanel>
+
+             </ScrollViewer>
+    
+          
+</UserControl>

@@ -11,8 +11,6 @@
                 <StackPanel Margin="15">
                     <TextBlock FontSize="16" FontWeight="Bold" Margin="10" Text="Заявки"></TextBlock>
 
-                     <TextBlock FontSize="14" FontWeight="Bold" Margin="10" Text="Заявки"></TextBlock>
-
                      <StackPanel>
                       <Button Margin="0 15" Content="Создать заявку" Command="{Binding CreateWoItemCommand}"></Button>
                      </StackPanel>

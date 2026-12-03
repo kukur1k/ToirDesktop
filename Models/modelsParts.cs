@@ -143,3 +143,7 @@ public record FullWorkOrderRequest(string TypeWo, string Priority, string Status
 public record Brigade(int Id, string Title);
 
 public record MaterialRequest(int MaterialId, string Name, decimal quantity, decimal Cost);
+
+public record Materials(int Id, string Name, string UnitName, decimal QuantityInStock,
+ decimal MinQuantity, decimal Cost, string ShelfInStock, string CellInStock);
+    
