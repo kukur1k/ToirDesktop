@@ -39,6 +39,8 @@ public partial class MainWindowViewModel : ViewModelBase
 
     [RelayCommand]
     public void GoToDashboardPage() => CurrentPage = new DashboardViewModel(this);
+    // [RelayCommand]
+    // public void GoToWoCardPage(TableOrderResponse wo) => CurrentPage = new OrderCardViewModel(wo, this);
     
     [RelayCommand]
     public void GoToOrdersPage() => CurrentPage = new OrdersViewModel(this);
@@ -54,7 +56,7 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     public void GoToOrdersByEqPage(int eqId) => CurrentPage = new OrdersByEqViewModel(this, eqId);
     [RelayCommand]
-    public void GoToOrderCard(TableOrderResponse wo) => CurrentPage = new OrderCardViewModel(this, wo);
+    public void GoToOrderCard(TableOrderResponse wo) => CurrentPage = new OrderCardViewModel(wo, this);
 
 
 
